@@ -1,0 +1,21 @@
+# Secrets, keys, and local node state (NEVER commit)
+**/ckb/key
+**/store/
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.*
+!.env.example
+
+# Local binaries & build outputs
+bin/
+target/
+node_modules/
+.next/
+out/
+dist/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

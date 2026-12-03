@@ -26,7 +26,7 @@
   - **Done when:** CKBoost registration confirmed, custom domain resolves in Cloudflare, and SSH access to EC2 verified.
   - **Verification:** Open CKBoost campaign dashboard showing registered status, run `nslookup <your-domain>`, and `ssh ubuntu@<ec2-eip> "free -m && df -h"`.
 
-- [ ] **M0.2 — Rename `qday` -> `kasa` & Initialize Fresh Hackathon Repo** *(Dec 4)*
+- [x] **M0.2 — Rename `qday` -> `kasa` & Initialize Fresh Hackathon Repo** *(Dec 4)*
   - **Depends on:** `M0.1` *(optional — only Dec 4 00:00 UTC gate is hard)*
   - **Parallel safety:** Sequential (renames workspace root & initializes `.gitignore`)
   - **Files touched:** `.gitignore`, `Cargo.toml`, `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`
@@ -34,7 +34,7 @@
   - **Done when:** Clean `kasa` repo with first commit dated >= Dec 4, 2026, `rustc 1.99+`/`cargo`, Node 22+ / `pnpm` verified, and secrets ignored.
   - **Verification:** Run `git log -1 --format="%ai"` (>= Dec 4, 2026), `git check-ignore -v infra/customer-fnn/ckb/key .env data.db target/debug/kasa-api`, `cargo --version`, and `pnpm -r list` exits `0`.
 
-- [ ] **M0.3 — Install `fnn v0.10.1` & `ckb-cli` Binaries** *(Dec 4)*
+- [x] **M0.3 — Install `fnn v0.10.1` & `ckb-cli` Binaries** *(Dec 4)*
   - **Depends on:** `M0.2`
   - **Parallel safety:** Sequential (requires gitignored `bin/` from `M0.2`)
   - **Files touched:** `bin/fnn.exe` *(gitignored)*, `bin/ckb-cli.exe` *(gitignored)*

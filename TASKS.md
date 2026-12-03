@@ -46,7 +46,7 @@
 
 ## Milestone 1: 3-Node Live Fiber Topology & Primitive Probes (Dec 4–5)
 
-- [ ] **M1.1 — Generate 3 Node Keys, Verify `RUSD` Decimals & Fund Wallets (`CKB` + `RUSD`)** *(Dec 4)*
+- [x] **M1.1 — Generate 3 Node Keys, Verify `RUSD` Decimals & Fund Wallets (`CKB` + `RUSD`)** *(Dec 4)*
   - **Depends on:** `M0.3`
   - **Parallel safety:** Sequential (generates node keys & logs `RUSD` decimals)
   - **Files touched:** `infra/customer-fnn/ckb/key` *(gitignored)*, `infra/agent-jakarta-fnn/ckb/key` *(gitignored)*, `infra/agent-lagos-fnn/ckb/key` *(gitignored)*, `DECISIONS.md`

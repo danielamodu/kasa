@@ -62,7 +62,7 @@
   - **Done when:** `list_channels` on all 3 nodes shows `CHANNEL_READY` with both `local_balance > 0` and `remote_balance > 0`, and `graph_channels` reflects all nodes.
   - **Verification:** Query `node_info` and `list_channels` on `:8227`, `:8237`, `:8247`; confirm `local_balance > 0` and `remote_balance > 0` across nodes and record all channel funding tx hashes.
 
-- [ ] **M1.3 — Empirical Multi-Node Hold Invoice, `parse_invoice`, Rebalance & `Cch` Probe (`crates/kasa-proofs`)** *(Dec 5)*
+- [x] **M1.3 — Empirical Multi-Node Hold Invoice, `parse_invoice`, Rebalance & `Cch` Probe (`crates/kasa-proofs`)** *(Dec 5)*
   - **Depends on:** `M1.2`
   - **Parallel safety:** Sequential (mutates live channel balances & establishes RPC ground truth)
   - **Files touched:** `crates/kasa-proofs/Cargo.toml`, `crates/kasa-proofs/src/bin/proof_of_life.rs`, `DECISIONS.md`

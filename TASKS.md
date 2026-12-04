@@ -120,7 +120,7 @@
 
 ### Parallel Batch 2 (`M3.1` || `M3.2`)
 
-- [ ] **M3.1 `[Parallel-A]` — Customer Cash-Out & Cash-In Desk + WebCrypto Custody** *(Dec 9)*
+- [x] **M3.1 `[Parallel-A]` — Customer Cash-Out & Cash-In Desk + WebCrypto Custody** *(Dec 9)*
   - **Depends on:** `M2.3`
   - **Parallel safety:** Safe in parallel with `M3.2` (Batch 2 — disjoint page & component files; `package.json` & generated types frozen by `M2.I`)
   - **Files touched:** `apps/web/src/app/page.tsx`, `apps/web/src/components/CkbWalletPanel.tsx`, `apps/web/src/components/QrDisplay.tsx`

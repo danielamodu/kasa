@@ -1201,7 +1201,7 @@ mod tests {
         let engine = TradeEngine::new(store, gw.clone()).with_ttl_ms(-1000);
 
         let (_preimage, payment_hash) = sample_preimage_and_hash();
-        let created = engine
+        let _created = engine
             .create_trade(CreateTradeRequest {
                 direction: TradeDirection::CashOut,
                 corridor: CorridorCode::IDR,
@@ -1229,7 +1229,7 @@ mod tests {
         let (_db, engine, gw) = setup_engine().await;
         let (_preimage, payment_hash) = sample_preimage_and_hash();
 
-        let created = engine
+        let _created = engine
             .create_trade(CreateTradeRequest {
                 direction: TradeDirection::CashOut,
                 corridor: CorridorCode::IDR,

@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use ts_rs::TS;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 pub enum AssetSymbol {
     RUSD,
     CKB,
@@ -27,7 +27,7 @@ impl AssetSymbol {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 pub enum CorridorCode {
     IDR,
     NGN,
@@ -54,7 +54,7 @@ impl CorridorCode {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum TradeDirection {
     CashOut,
@@ -79,7 +79,7 @@ impl TradeDirection {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
 pub enum TradeStatus {
     Created,
@@ -129,7 +129,7 @@ impl TradeStatus {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 pub enum AgentId {
     #[serde(rename = "agent-jakarta")]
     Jakarta,
@@ -155,7 +155,7 @@ impl AgentId {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct AgentListing {
     pub id: AgentId,
@@ -172,7 +172,7 @@ pub struct AgentListing {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "lowercase")]
 pub enum GraphNodeRole {
     Customer,
@@ -181,7 +181,7 @@ pub enum GraphNodeRole {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct GraphNodeDto {
     pub pubkey: String,
@@ -190,7 +190,7 @@ pub struct GraphNodeDto {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct GraphChannelDto {
     pub channel_outpoint: String,
@@ -204,7 +204,7 @@ pub struct GraphChannelDto {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct NetworkGraphSnapshot {
     pub nodes: Vec<GraphNodeDto>,
@@ -214,7 +214,7 @@ pub struct NetworkGraphSnapshot {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct TradeRecord {
     pub id: String,
@@ -249,7 +249,7 @@ pub struct TradeRecord {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct ProofMetrics {
     pub source: String,
@@ -266,7 +266,7 @@ pub struct ProofMetrics {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct CreateTradeRequest {
     pub direction: TradeDirection,
@@ -289,28 +289,28 @@ pub struct CreateTradeRequest {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct AcceptTradeRequest {
     pub payment_hash: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct FiatSentRequest {
     pub fiat_reference: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct ReleaseTradeRequest {
     pub preimage: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct CancelTradeRequest {
     #[serde(default)]
@@ -319,7 +319,7 @@ pub struct CancelTradeRequest {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct ProbeUnauthorizedSettleResponse {
     pub rejected: bool,
@@ -329,7 +329,7 @@ pub struct ProbeUnauthorizedSettleResponse {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct TradeEvent {
     pub event_type: String,
@@ -339,7 +339,7 @@ pub struct TradeEvent {
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, TS)]
-#[ts(export, export_to = "../../apps/web/src/lib/api-types.generated.ts")]
+#[ts(export, export_to = "../../../apps/web/src/lib/api-types.generated.ts")]
 #[serde(rename_all = "camelCase")]
 pub struct ApiErrorResponse {
     pub code: String,

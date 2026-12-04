@@ -4,9 +4,8 @@ version = "0.1.0"
 edition = "2021"
 license = "MIT"
 
-[workspace]
-
 [dependencies]
+fiber-client = { path = "../fiber-client" }
 async-trait = "0.1"
 hex = "0.4"
 serde = { version = "1", features = ["derive"] }

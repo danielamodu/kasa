@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/kasa-proofs"]
+members = ["crates/fiber-client", "crates/kasa-api", "crates/kasa-proofs"]
 
 [workspace.package]
 edition = "2021"

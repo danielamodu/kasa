@@ -1,5 +1,6 @@
 # Secrets, keys, and local node state (NEVER commit)
 **/ckb/key
+**/fiber/
 **/store/
 *.db
 *.db-shm
@@ -9,7 +10,7 @@
 !.env.example
 
 # Local binaries & build outputs
-bin/
+/bin/
 target/
 node_modules/
 .next/

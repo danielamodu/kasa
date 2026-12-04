@@ -106,7 +106,7 @@
   - **Done when:** Rust workspace compiles & tests pass, `ts-rs` bindings generate cleanly, and `apps/web` typechecks against generated DTOs.
   - **Verification:** Run `cargo test --workspace && pnpm install && pnpm --filter web typecheck` and observe 100% pass.
 
-- [ ] **M2.3 — Implement Axum Routes, Live Graph Indexer, SSE, Auth & Guards** *(Dec 8)*
+- [x] **M2.3 — Implement Axum Routes, Live Graph Indexer, SSE, Auth & Guards** *(Dec 8)*
   - **Depends on:** `M2.I`, `M1.2`
   - **Parallel safety:** Sequential (owns `crates/kasa-api/src/routes/*` & live HTTP/SSE integration)
   - **Files touched:** `crates/kasa-api/src/main.rs`, `crates/kasa-api/src/auth_limit.rs`, `crates/kasa-api/src/routes/*`, `scripts/test-api.ts`

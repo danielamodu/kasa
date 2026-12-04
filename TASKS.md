@@ -98,7 +98,7 @@
 
 ### Integration Gate 1 (`M2.I`) & Axum API Layer (`M2.3`)
 
-- [ ] **M2.I — Integration: Wire `fiber-client` into `kasa-api`, Export `ts-rs` Types & Scaffold `apps/web`** *(Dec 7)*
+- [x] **M2.I — Integration: Wire `fiber-client` into `kasa-api`, Export `ts-rs` Types & Scaffold `apps/web`** *(Dec 7)*
   - **Depends on:** `M2.1`, `M2.2`
   - **Parallel safety:** Sequential (integration gate closing Batch 1)
   - **Files touched:** `crates/kasa-api/Cargo.toml`, `crates/kasa-api/src/node_pool.rs`, `crates/kasa-api/src/state_machine.rs`, `apps/web/package.json`, `apps/web/next.config.ts`, `apps/web/src/lib/api-types.generated.ts`, `apps/web/src/lib/api-client.ts`, `apps/web/src/lib/preimage.ts`, `pnpm-lock.yaml`

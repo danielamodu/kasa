@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f3f1ec;
+  --surface-primary: #ffffff;
+  --surface-stone: #fbf6ed;
+  --surface-secondary: #efebe2;
+  --border-subtle: #dad6cd;
+  --ink-primary: #1f1e1c;
+  --ink-secondary: #6b6f76;
+  --ink-tertiary: #878683;
+  --cta-primary-bg: #1f1e1c;
+  --cta-primary-ink: #f3f1ec;
+  --brand-spark: #e2664b;
+  --brand-spark-deep: #b1432c;
+  --glass-bg: rgba(243, 241, 236, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --status-settled-bg: #def2db;
+  --status-settled-ink: #445941;
+  --status-pending-bg: #ffe7c7;
+  --status-pending-ink: #906102;
+  --status-rejected-bg: #ffe4e1;
+  --status-rejected-ink: #c23b3b;
+  --telemetry-info-bg: #d8eefe;
+  --telemetry-info-ink: #3071a1;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #141413;
+  --surface-primary: #1f1e1c;
+  --surface-stone: #27241d;
+  --surface-secondary: #27241d;
+  --border-subtle: #3d3a33;
+  --ink-primary: #f3f1ec;
+  --ink-secondary: #9da2a9;
+  --ink-tertiary: #82868e;
+  --cta-primary-bg: #f3f1ec;
+  --cta-primary-ink: #1f1e1c;
+  --brand-spark: #e2664b;
+  --brand-spark-deep: #f0836a;
+  --glass-bg: rgba(31, 30, 28, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --status-settled-bg: rgba(110, 138, 106, 0.22);
+  --status-settled-ink: #8db588;
+  --status-pending-bg: rgba(224, 162, 58, 0.2);
+  --status-pending-ink: #e0a23a;
+  --status-rejected-bg: rgba(217, 84, 80, 0.2);
+  --status-rejected-ink: #f07b77;
+  --telemetry-info-bg: rgba(76, 147, 201, 0.2);
+  --telemetry-info-ink: #6bb0e6;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--ink-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-editorial {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-mono-telemetry {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass Navigation & Controls */
+.liquid-glass-nav {
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 40px -12px rgba(20, 20, 19, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Apple HIG Smoked Liquid Glass State Card */
+.smoked-glass-shell {
+  background: rgba(26, 25, 23, 0.72);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 32px 72px -18px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+.smoked-glass-well {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Vertical Pinstripe Tick-Band for Monumental Footer */
+.pinstripe-tick-band {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--border-subtle) 0px,
+    var(--border-subtle) 1px,
+    transparent 1px,
+    transparent 16px
+  );
+  opacity: 0.65;
+}
+
+/* Active Hold-Invoice Border Beam (exclusively for LOCKED_IN_FLIGHT) */
+@keyframes kasa-border-beam {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.border-beam-ring {
+  background: linear-gradient(
+    115deg,
+    rgba(226, 102, 75, 0.95),
+    rgba(243, 241, 236, 0.45),
+    rgba(68, 89, 65, 0.95),
+    rgba(226, 102, 75, 0.95)
+  );
+  background-size: 260% 260%;
+  animation: kasa-border-beam 3.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Scroll list fade mask */
+.list-fade-mask {
+  mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 82%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .border-beam-ring {
+    animation: none;
+  }
+}

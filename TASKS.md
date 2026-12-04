@@ -54,7 +54,7 @@
   - **Done when:** All 3 nodes hold `>= 2,000 CKB` + `RUSD` (or `CKB`-primary readiness if RUSD faucet is down), and `RUSD` decimals are logged in `DECISIONS.md`.
   - **Verification:** Check both `CKB` and `RUSD` balances for all 3 addresses on `https://pudge.explorer.nervos.org/` or `ckb-cli wallet get-capacity`, and confirm `RUSD` decimals are recorded in `DECISIONS.md`.
 
-- [ ] **M1.2 — Boot 3 `fnn` Nodes & Open Multi-Hop + Triangle Testnet Channels** *(Dec 5)*
+- [x] **M1.2 — Boot 3 `fnn` Nodes & Open Multi-Hop + Triangle Testnet Channels** *(Dec 5)*
   - **Depends on:** `M1.1`
   - **Parallel safety:** Sequential (boots 3 `fnn` nodes & opens live testnet channels)
   - **Files touched:** `infra/customer-fnn/config.yml`, `infra/agent-jakarta-fnn/config.yml`, `infra/agent-lagos-fnn/config.yml`, `DECISIONS.md`

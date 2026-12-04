@@ -7,7 +7,7 @@
     "dev:web": "pnpm --filter web dev",
     "build:web": "pnpm --filter web build",
     "typecheck:web": "pnpm --filter web typecheck",
-    "test:api": "pnpm tsx scripts/test-api.ts",
+    "test:api": "pnpm --filter web exec tsx ../../scripts/test-api.ts",
     "verify:proofs": "cargo run --release -p kasa-proofs --bin verify-proofs",
     "test:e2e": "playwright test"
   }

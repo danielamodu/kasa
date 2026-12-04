@@ -581,6 +581,43 @@ impl<G: FiberGateway> TradeEngine<G> {
         Ok(trade)
     }
 
+    pub async fn get_trade(&self, trade_id: &str) -> Result<TradeRecord, StateMachineError> {
+        let mut trade = self
+            .store
+            .get_trade(trade_id)
+            .await?
+            .ok_or_else(|| StateMachineError::NotFound(trade_id.to_string()))?;
+
+        if matches!(
+            trade.status,
+            TradeStatus::Created | TradeStatus::InvoiceIssued
+        ) && now_ms() >= trade.expires_at
+        {
+            let lock = self.trade_lock(trade_id).await;
+            let _guard = lock.lock().await;
+            if let Some(mut fresh) = self.store.get_trade(trade_id).await? {
+                if matches!(
+                    fresh.status,
+                    TradeStatus::Created | TradeStatus::InvoiceIssued
+                ) && now_ms() >= fresh.expires_at
+                {
+                    if let Some(payment_hash) = fresh.payment_hash.as_deref() {
+                        let (_payer, receiver) =
+                            Self::trade_nodes(fresh.direction, fresh.agent_id);
+                        let _ = self.gateway.cancel_invoice(receiver, payment_hash).await;
+                    }
+                    fresh.status = TradeStatus::Expired;
+                    fresh.updated_at = now_ms();
+                    self.store.update_trade(&fresh).await?;
+                    self.emit("trade.expired", &fresh);
+                }
+                trade = fresh;
+            }
+        }
+
+        Ok(trade)
+    }
+
     pub async fn sweep_expired_trades(&self) -> Result<Vec<TradeRecord>, StateMachineError> {
         let now = now_ms();
         let candidates = self.store.list_expirable_trades(now).await?;

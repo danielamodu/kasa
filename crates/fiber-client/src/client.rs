@@ -136,7 +136,8 @@ impl FiberClient {
             address: address.to_string(),
             save,
         };
-        self.call("connect_peer", [params]).await
+        let _: Value = self.call("connect_peer", [params]).await?;
+        Ok(())
     }
 
     pub async fn list_peers(&self) -> Result<ListPeersResponse, FiberError> {
@@ -160,7 +161,8 @@ impl FiberClient {
     }
 
     pub async fn shutdown_channel(&self, params: ShutdownChannelParams) -> Result<(), FiberError> {
-        self.call("shutdown_channel", [params]).await
+        let _: Value = self.call("shutdown_channel", [params]).await?;
+        Ok(())
     }
 
     pub async fn graph_nodes(
@@ -216,17 +218,19 @@ impl FiberClient {
             .await
     }
 
-    /// Settles a held invoice with its preimage. `fnn v0.10.1` returns `null` (`()`).
+    /// Settles a held invoice with its preimage. `fnn v0.10.1` returns `null` or `{}` (`()`).
     pub async fn settle_invoice(
         &self,
         payment_hash: &str,
         payment_preimage: &str,
     ) -> Result<(), FiberError> {
-        self.call(
-            "settle_invoice",
-            json!([{ "payment_hash": payment_hash, "payment_preimage": payment_preimage }]),
-        )
-        .await
+        let _: Value = self
+            .call(
+                "settle_invoice",
+                json!([{ "payment_hash": payment_hash, "payment_preimage": payment_preimage }]),
+            )
+            .await?;
+        Ok(())
     }
 
     // --- Payment ---

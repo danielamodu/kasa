@@ -80,7 +80,7 @@
 
 ### Parallel Batch 1 (`M2.1` || `M2.2`)
 
-- [ ] **M2.1 `[Parallel-A]` — Build Full Rust `crates/fiber-client`** *(Dec 6)*
+- [x] **M2.1 `[Parallel-A]` — Build Full Rust `crates/fiber-client`** *(Dec 6)*
   - **Depends on:** `M1.3`
   - **Parallel safety:** Safe in parallel with `M2.2` (Batch 1 — disjoint Rust crate directory)
   - **Files touched:** `crates/fiber-client/Cargo.toml`, `crates/fiber-client/src/lib.rs`, `crates/fiber-client/src/types.rs`, `crates/fiber-client/src/client.rs`, `crates/fiber-client/src/rusd.rs`, `crates/fiber-client/src/errors.rs`
@@ -88,7 +88,7 @@
   - **Done when:** Strict Rust build, Clippy, and unit tests for formatting, `parse_invoice` assertions, `Received` polling, and error mapping pass.
   - **Verification:** Run `cargo test -p fiber-client && cargo clippy -p fiber-client -- -D warnings`.
 
-- [ ] **M2.2 `[Parallel-B]` — Implement SQLx SQLite WAL Store, `ts-rs` Models & Bidirectional State Machine** *(Dec 7)*
+- [x] **M2.2 `[Parallel-B]` — Implement SQLx SQLite WAL Store, `ts-rs` Models & Bidirectional State Machine** *(Dec 7)*
   - **Depends on:** `M1.3`
   - **Parallel safety:** Safe in parallel with `M2.1` (Batch 1 — disjoint crate directory; unit tests inject a mock `FiberGateway` trait)
   - **Files touched:** `crates/kasa-api/Cargo.toml`, `crates/kasa-api/migrations/*`, `crates/kasa-api/src/models.rs`, `crates/kasa-api/src/db.rs`, `crates/kasa-api/src/state_machine.rs`, `crates/kasa-api/src/preimage.rs`
